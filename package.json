@@ -4,5 +4,10 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=24" },
-  "scripts": { "baseline": "node demo/baseline.mjs" }
+  "scripts": {
+    "baseline": "node demo/baseline.mjs",
+    "demo": "node scripts/demo.mjs",
+    "test": "node --test",
+    "release:check": "node scripts/release-check.mjs"
+  }
 }

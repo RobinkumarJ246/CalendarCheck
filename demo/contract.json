@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "new-year-appointment",
+      "kind": "calendar-date",
+      "value": "2027-01-01",
+      "expected": {
+        "America/Los_Angeles": "2027-01-01",
+        "UTC": "2027-01-01",
+        "Asia/Kolkata": "2027-01-01"
+      }
+    },
+    {
+      "id": "leap-day-expiry",
+      "kind": "calendar-date",
+      "value": "2028-02-29",
+      "expected": {
+        "America/Los_Angeles": "2028-02-29",
+        "UTC": "2028-02-29",
+        "Asia/Kolkata": "2028-02-29"
+      }
+    },
+    {
+      "id": "ordinary-deadline",
+      "kind": "calendar-date",
+      "value": "2027-06-15",
+      "expected": {
+        "America/Los_Angeles": "2027-06-15",
+        "UTC": "2027-06-15",
+        "Asia/Kolkata": "2027-06-15"
+      }
+    },
+    {
+      "id": "timestamp-at-new-year",
+      "kind": "instant",
+      "value": "2027-01-01T00:15:00Z",
+      "expected": {
+        "America/Los_Angeles": "2026-12-31",
+        "UTC": "2027-01-01",
+        "Asia/Kolkata": "2027-01-01"
+      }
+    },
+    {
+      "id": "before-spring-offset-change",
+      "kind": "instant",
+      "value": "2027-03-13T07:30:00Z",
+      "expected": {
+        "America/Los_Angeles": "2027-03-12",
+        "UTC": "2027-03-13",
+        "Asia/Kolkata": "2027-03-13"
+      }
+    },
+    {
+      "id": "after-spring-offset-change",
+      "kind": "instant",
+      "value": "2027-03-15T07:30:00Z",
+      "expected": {
+        "America/Los_Angeles": "2027-03-15",
+        "UTC": "2027-03-15",
+        "Asia/Kolkata": "2027-03-15"
+      }
+    }
+  ]
+}
