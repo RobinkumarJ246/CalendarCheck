@@ -1,0 +1,29 @@
+name: CalendarCheck
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm run release:check
+      - name: Confirm a regression blocks the release
+        shell: pwsh
+        run: |
+          npm run release:check -- build/demo/broken-observed.json
+          if ($LASTEXITCODE -ne 1) { throw 'Expected the known regression to exit 1' }
+          exit 0
